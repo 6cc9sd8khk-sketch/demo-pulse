@@ -1,0 +1,21 @@
+/* noise kit — общие стили движка. Цвета курсора: --k-c (кольцо/заливка), --k-t (текст в кружке) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.k-cur,.k-dot{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;border-radius:50%}
+.k-cur{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid var(--k-c,currentColor);display:grid;place-items:center;opacity:.9;
+  transition:width .28s cubic-bezier(.16,1,.3,1),height .28s cubic-bezier(.16,1,.3,1),margin .28s cubic-bezier(.16,1,.3,1),background .28s,border-color .28s}
+.k-cur span{font:500 10px/1.1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--k-t,#000);opacity:0;text-align:center;padding:0 8px;transition:opacity .2s}
+.k-cur.hov{width:58px;height:58px;margin:-29px 0 0 -29px}
+.k-cur.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--k-c,#fff);border-color:var(--k-c,#fff)}
+.k-cur.big span{opacity:1}
+.k-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:var(--k-c,currentColor)}
+@media (hover:hover) and (pointer:fine){html.k-has-cur,html.k-has-cur a,html.k-has-cur button,html.k-has-cur label,html.k-has-cur [role=button]{cursor:none}}
+@media not ((hover:hover) and (pointer:fine)){.k-cur,.k-dot{display:none}}
+.k-bar{position:fixed;left:0;top:0;width:100%;height:2px;z-index:9000;transform:scaleX(0);transform-origin:0 50%;background:var(--k-c,currentColor)}
+.k-grain{position:fixed;inset:-50%;z-index:8000;pointer-events:none;opacity:var(--k-grain,.05);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:k-grain 1s steps(6) infinite}
+@keyframes k-grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}}
+[data-img]{overflow:hidden}
+[data-marquee]{overflow:hidden}
+.mq-t{display:flex;width:max-content;will-change:transform}
+@media (prefers-reduced-motion:reduce){.k-grain{animation:none}}

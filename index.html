@@ -3,182 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PULSE — фитнес-студия в Белграде</title>
-<meta name="description" content="Функциональные тренировки, бокс, йога и пилатес в мини-группах. Первая тренировка бесплатно.">
+<title>PULSE — студия групповых тренировок в Белграде</title>
+<meta name="description" content="Функционал, бокс, йога и пилатес в мини-группах до 10 человек. Расписание онлайн, первая тренировка бесплатно. Белград, Врачар.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230A0A0A%22/%3E%3Cpath d=%22M2 17h7l3-8 4 15 3-9 2 2h9%22 fill=%22none%22 stroke=%22%23FF2E2E%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bk:#0A0A0A;--wh:#F5F5F2;--red:#FF2E2E;--g1:#1A1A1A;--g2:#262626;--mut:#8C8C8C}
-*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--wh);color:var(--bk);font:400 16px/1.6 'Inter Tight',sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;margin:0;line-height:.95;text-transform:uppercase}
-p{margin:0}a{color:inherit}
-.w{max-width:1280px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 30px;background:var(--red);color:#fff;font:700 15px 'Inter Tight';text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:0;cursor:pointer;transform:skewX(-8deg);transition:background .2s}
-.btn>*{transform:skewX(8deg)}.btn:hover{background:#E01818}
-.btn.d{background:var(--bk)}
-header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
-header.sc{background:rgba(10,10,10,.95)}
-.hd{display:flex;align-items:center;justify-content:space-between;height:72px;color:#fff}
-.logo{font:700 28px Oswald;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
-.logo svg{width:40px;height:20px}
-.hd nav{display:flex;gap:28px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}.hd nav a{text-decoration:none;opacity:.8}.hd nav a:hover{opacity:1;color:var(--red)}
-.hero{background:var(--bk);color:#fff;min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:110px 0 60px}
-.hero::before{content:"";position:absolute;right:-10%;top:0;bottom:0;width:55%;background:var(--red);transform:skewX(-14deg);transform-origin:top}
-.hero .big{position:absolute;right:2%;top:50%;transform:translateY(-50%);font:700 clamp(140px,26vw,420px) Oswald;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.25);pointer-events:none}
-.hero .w{position:relative;z-index:1;width:100%}
-.hero h1{font-size:clamp(56px,10vw,160px);max-width:900px}
-.hero h1 span{color:var(--red);background:var(--bk);display:inline-block;padding:0 .12em .04em;margin-left:-.12em;box-shadow:.12em .12em 0 #fff}
-.hero .sub{display:flex;gap:30px;align-items:center;flex-wrap:wrap;margin-top:34px}
-.hero .sub p{max-width:380px;color:#BDBDBD}
-.ecg{position:absolute;left:0;right:0;top:18%;height:120px;z-index:0;opacity:.5}
-.ecg path{stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 3s linear infinite}
-@keyframes ecg{to{stroke-dashoffset:-1400}}
-.strip{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font:600 24px Oswald;text-transform:uppercase;transform:rotate(-1.5deg);margin:-14px -20px 0;position:relative;z-index:2}
-.strip div{display:inline-block;animation:mq 18s linear infinite}.strip span{margin:0 30px}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:110px 0}
-.st{font-size:clamp(46px,7vw,110px);margin-bottom:20px}
-.st em{font-style:normal;color:var(--red)}
-.sd{color:#555;max-width:520px;margin-bottom:44px;font-size:17px}
-.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.dr{background:var(--bk);color:#fff;aspect-ratio:3/4;padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .3s}
-.dr:hover{transform:translateY(-8px)}
-.dr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.55);transition:filter .5s,transform .8s}
-.dr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.2),rgba(10,10,10,.85));pointer-events:none}
-.dr>*:not(img){position:relative;z-index:1}
-.dr:hover img{filter:grayscale(0) brightness(.7);transform:scale(1.06)}
-.dr .n{font:600 14px 'Inter Tight';color:var(--red)}
-.dr h3{font-size:40px}.dr p{color:#AAA;font-size:14px;position:relative}
-.dr .lv{display:flex;gap:4px;margin-top:10px}.dr .lv i{width:18px;height:4px;background:#333}.dr .lv i.on{background:var(--red)}
-/* расписание */
-.sch{background:var(--bk);color:#fff}
-.days{display:flex;gap:4px;margin-bottom:6px;overflow-x:auto;scrollbar-width:none}
-.days button{flex:1;min-width:84px;font:600 15px Oswald;text-transform:uppercase;padding:16px;border:0;background:var(--g1);color:#999;cursor:pointer;letter-spacing:.04em}
-.days button.on{background:var(--red);color:#fff}
-.fl{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-.fl button{font:600 13px 'Inter Tight';padding:9px 16px;border:1px solid #333;background:none;color:#ccc;cursor:pointer;text-transform:uppercase}
-.fl button.on{border-color:#fff;color:#fff}
-.slots{display:grid;gap:4px}
-.sl{display:grid;grid-template-columns:110px 1fr 180px 140px 150px;align-items:center;gap:16px;background:var(--g1);padding:18px 22px;transition:background .2s}
-.sl:hover{background:var(--g2)}
-.sl .t{font:600 26px Oswald}
-.sl .nm{font:600 22px Oswald;text-transform:uppercase}
-.sl .tr{color:#999;font-size:14px}
-.sl .pl{font-size:13px;color:#999}.sl .pl b{color:#fff}
-.sl .bar{height:4px;background:#333;margin-top:6px}.sl .bar i{display:block;height:100%;background:var(--red)}
-.sl button{font:700 13px 'Inter Tight';text-transform:uppercase;padding:12px;border:1px solid #fff;background:none;color:#fff;cursor:pointer}
-.sl button:hover{background:#fff;color:#000}
-.sl button:disabled{opacity:.3;cursor:not-allowed;background:none;color:#fff}
-.sl.hide{display:none}
-.empty{padding:30px;text-align:center;color:#777;background:var(--g1);display:none}
-/* тренеры */
-.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.co .ph{aspect-ratio:3/4;background:linear-gradient(180deg,#E9E9E5,#D4D4CF);position:relative;overflow:hidden;margin-bottom:14px}
-.co .ph::after{content:attr(data-t);position:absolute;left:12px;top:12px;background:var(--red);color:#fff;font:700 12px 'Inter Tight';padding:4px 8px;text-transform:uppercase}
-.co .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .4s}
-.co:hover .ph img{filter:none}.co .ph::after{z-index:1}
-.hph{position:absolute;right:-10%;top:0;bottom:0;width:55%;transform:skewX(-14deg);transform-origin:top;overflow:hidden;background:var(--red)}
-.hph img{position:absolute;inset:0 -25%;width:150%;height:100%;object-fit:cover;object-position:40% 30%;transform:skewX(14deg);filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply}
-.hero .big{z-index:1}
-.cta{position:relative;overflow:hidden}.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:multiply;opacity:.5}.cta .w{position:relative}
-.co h3{font-size:28px}.co p{color:#666;font-size:14px}
-/* цены */
-.tg{display:inline-flex;background:#E5E5E0;padding:4px;margin-bottom:30px}
-.tg button{font:700 14px 'Inter Tight';text-transform:uppercase;padding:12px 20px;border:0;background:none;cursor:pointer}
-.tg button.on{background:var(--bk);color:#fff}
-.tg button span{color:var(--red);margin-left:6px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.pl2{background:#fff;padding:36px;display:flex;flex-direction:column;gap:16px;border-top:6px solid var(--bk)}
-.pl2.hot{background:var(--bk);color:#fff;border-color:var(--red)}
-.pl2 h3{font-size:34px}.pl2 .p{font:700 64px Oswald;line-height:1}.pl2 .p small{font:500 16px 'Inter Tight';color:var(--mut)}
-.pl2 ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1}
-.pl2 li{padding-left:24px;position:relative}.pl2 li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:4px;background:var(--red);transform:skewX(-20deg)}
-.cta{background:var(--red);color:#fff;padding:70px 0}
-.cta .w{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.cta h2{font-size:clamp(46px,7vw,100px)}
-form{display:grid;gap:10px}
-input,select{font:500 16px 'Inter Tight';padding:18px;border:0;background:#fff;color:#000;outline:none}
-input:focus,select:focus{box-shadow:inset 0 0 0 2px #000}
-.ok{display:none;background:#000;padding:30px}.ok h3{font-size:40px;margin-bottom:8px}
-footer{background:var(--bk);color:#777;padding:30px 0;font-size:13px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.rv{opacity:0;transform:translateY(40px);transition:.7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@media(max-width:960px){.hd nav{display:none}.hero::before{width:80%;right:-40%}.hph{width:80%;right:-40%}.hph img{object-position:20% 30%}.dirs,.coaches{grid-template-columns:1fr 1fr}.plans,.cta .w{grid-template-columns:1fr}
- .sl{grid-template-columns:70px 1fr;gap:6px 14px}.sl .t{font-size:22px;grid-row:span 3}.sl .pl,.sl button{grid-column:2}.dr h3{font-size:22px}.dr{padding:14px}.dr p{font-size:12px}section{padding:70px 0}}
-</style>
+<link rel="stylesheet" href="js/kit.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="hd"><div class="w hd"><a class="logo" href="#"><svg viewBox="0 0 40 20"><path d="M0 10h10l4-8 6 16 4-8h16" fill="none" stroke="#FF2E2E" stroke-width="3"/></svg>PULSE</a><nav><a href="#dirs">Направления</a><a href="#sch">Расписание</a><a href="#coach">Тренеры</a><a href="#price">Абонементы</a></nav><a class="btn" href="#cta" style="padding:12px 20px;background:#fff;color:#000"><span>Пробная</span></a></div></header>
-<main>
-<div class="hero">
-  <div class="hph" aria-hidden="true"><img src="img/p0.webp" alt=""></div>
-  <div class="big" aria-hidden="true">GO</div>
-  <svg class="ecg" viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 H500 L530 60 L550 10 L575 110 L600 30 L615 60 H900 L930 60 L950 10 L975 110 L1000 30 L1015 60 H1400"/></svg>
-  <div class="w"><h1>Тренируйся <span>с пульсом</span></h1>
-  <div class="sub"><a class="btn" href="#sch"><span>Выбрать тренировку →</span></a><p>Мини-группы до 10 человек, тренер видит каждого. Первая тренировка — бесплатно.</p></div></div>
+
+<div class="pl" id="pl" aria-hidden="true">
+  <svg class="pl-ecg" viewBox="0 0 1000 200" preserveAspectRatio="none"><path id="plp" d="M0 100 H380 L400 100 L415 60 L430 100 L445 100 L460 20 L480 180 L498 100 L520 100 L540 80 L560 100 H1000"/></svg>
+  <p class="pl-t"><b id="pln">0</b> BPM</p>
 </div>
-<div class="strip"><div><span>Функционал</span><span>★</span><span>Бокс</span><span>★</span><span>Йога</span><span>★</span><span>Пилатес</span><span>★</span><span>Стретчинг</span><span>★</span><span>Функционал</span><span>★</span><span>Бокс</span><span>★</span><span>Йога</span><span>★</span><span>Пилатес</span><span>★</span><span>Стретчинг</span><span>★</span></div></div>
+<div class="k-bar"></div><div class="k-grain"></div>
 
-<section id="dirs"><div class="w">
-  <h2 class="st rv">Направ<em>ления</em></h2><p class="sd rv">Пять форматов — от взрывных интервалов до восстановления. Подберём под цель и уровень.</p>
-  <div class="dirs">
-    <div class="dr rv"><span class="n">01</span><img src="img/p8.webp" alt="" loading="lazy"><div><h3>Функционал</h3><p>Сила и выносливость за 50 минут.</p><div class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></div></div></div>
-    <div class="dr rv"><span class="n">02</span><img src="img/p28.webp" alt="" loading="lazy"><div><h3>Бокс</h3><p>Техника, лапы, кардио и снятие стресса.</p><div class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></div></div></div>
-    <div class="dr rv"><span class="n">03</span><img src="img/p33.webp" alt="" loading="lazy"><div><h3>Йога</h3><p>Мобильность, дыхание и баланс.</p><div class="lv"><i class="on"></i><i></i><i></i></div></div></div>
-    <div class="dr rv"><span class="n">04</span><img src="img/p34.webp" alt="" loading="lazy"><div><h3>Пилатес</h3><p>Глубокие мышцы и здоровая спина.</p><div class="lv"><i class="on"></i><i class="on"></i><i></i></div></div></div>
+<header class="hd" id="hd">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M0 11h9l3-8 5 16 4-11 2 3h17"/></svg>PULSE</a>
+  <nav><a href="#zones">Направления</a><a href="#sch">Расписание</a><a href="#coach">Тренеры</a><a href="#price">Абонементы</a></nav>
+  <span class="bpm-mini" aria-hidden="true"><i></i><b id="bpmh">72</b> bpm</span>
+  <a class="hd-b" href="#cta" data-mag>Пробная</a>
+</header>
+
+<main id="top">
+<!-- ГЕРОЙ -->
+<section class="hero" id="hero">
+  <div class="hero-big" id="hbig" aria-hidden="true">PULSE</div>
+  <div class="hero-ph"><img src="img/p0.webp" alt="Тренировка в студии PULSE"></div>
+  <svg class="ecg" id="ecg" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path id="ecgp"/></svg>
+  <div class="hero-in">
+    <h1 class="hero-h" id="hh">Тренируйся <span>с пульсом</span></h1>
+    <div class="hero-row hu">
+      <p>Мини-группы до 10 человек — тренер видит каждого. Первая тренировка бесплатно.</p>
+      <a class="btn" href="#sch" data-mag><span>Выбрать тренировку</span><i>→</i></a>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section class="sch" id="sch"><div class="w">
-  <h2 class="st rv" style="color:#fff">Распи<em>сание</em></h2><p class="sd rv" style="color:#999">Нажмите «Записаться» — место закрепится за вами на 24 часа.</p>
-  <div class="days" id="days"></div>
-  <div class="fl" id="fl"><button class="on" data-f="all">Все</button><button data-f="Функционал">Функционал</button><button data-f="Бокс">Бокс</button><button data-f="Йога">Йога</button><button data-f="Пилатес">Пилатес</button></div>
-  <div class="slots" id="slots"></div><div class="empty" id="empty">В этот день нет тренировок такого типа</div>
-</div></section>
+<div class="strip" aria-hidden="true"><div data-marquee data-speed="22"><div class="mq-t"><span>Функционал <i>✱</i> Бокс <i>✱</i> Йога <i>✱</i> Пилатес <i>✱</i> Стретчинг <i>✱</i>&nbsp;</span><span>Функционал <i>✱</i> Бокс <i>✱</i> Йога <i>✱</i> Пилатес <i>✱</i> Стретчинг <i>✱</i>&nbsp;</span></div></div></div>
 
-<section id="coach"><div class="w">
-  <h2 class="st rv">Тре<em>неры</em></h2><p class="sd rv">Сертифицированные тренеры с опытом от 5 лет — и да, они тоже тренируются с вами.</p>
+<!-- ЗОНЫ ПУЛЬСА -->
+<section class="zones" id="zones">
+  <div class="zn-pin" id="znp">
+    <div class="zn-h">
+      <div><p class="kick">Направления · зоны пульса</p><h2 class="h2">Выбери <em>интенсивность</em></h2></div>
+      <div class="zn-bpm"><b id="bpm">90</b><span>BPM<br><small id="zname">зона восстановления</small></span></div>
+    </div>
+    <svg class="zn-ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path id="zecg"/></svg>
+    <div class="zn-tr" id="ztr">
+      <article class="zc"><figure><img src="img/p33.webp" alt="Йога" loading="lazy"></figure><div class="zc-i"><span class="zc-b">~90 bpm</span><h3>Йога</h3><p>Мобильность, дыхание и баланс. 75 минут, после которых спина говорит спасибо.</p><div class="lv"><i class="on"></i><i></i><i></i></div></div></article>
+      <article class="zc"><figure><img src="img/p34.webp" alt="Пилатес" loading="lazy"></figure><div class="zc-i"><span class="zc-b">~110 bpm</span><h3>Пилатес</h3><p>Глубокие мышцы и здоровая спина. Медленно, но завтра вы почувствуете каждую мышцу.</p><div class="lv"><i class="on"></i><i class="on"></i><i></i></div></div></article>
+      <article class="zc"><figure><img src="img/p8.webp" alt="Функционал" loading="lazy"></figure><div class="zc-i"><span class="zc-b">~150 bpm</span><h3>Функционал</h3><p>Сила и выносливость за 50 минут. Интервалы, гири, канаты и собственный вес.</p><div class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></div></div></article>
+      <article class="zc"><figure><img src="img/p28.webp" alt="Бокс" loading="lazy"></figure><div class="zc-i"><span class="zc-b">~175 bpm</span><h3>Бокс</h3><p>Техника, лапы, кардио и снятие стресса. Перчатки дадим — свои не нужны.</p><div class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- РАСПИСАНИЕ -->
+<section class="sch" id="sch">
+  <div class="sch-h"><p class="kick">Неделя</p><h2 class="h2" data-split>Распи<em>сание</em></h2><p class="sd" data-up>Нажмите «Записаться» — место закрепится за вами на 24 часа.</p></div>
+  <div class="sch-c">
+    <div class="days" id="days" role="tablist"></div>
+    <div class="flt" id="flt"><button class="on" data-f="all">Все</button><button data-f="Функционал">Функционал</button><button data-f="Бокс">Бокс</button><button data-f="Йога">Йога</button><button data-f="Пилатес">Пилатес</button></div>
+  </div>
+  <div class="slots" id="slots"></div><p class="empty" id="empty" hidden>В этот день нет тренировок такого типа</p>
+</section>
+
+<!-- ТРЕНЕРЫ -->
+<section class="coach" id="coach">
+  <div class="co-h"><p class="kick">Команда</p><h2 class="h2" data-split>Тре<em>неры</em></h2><p class="sd" data-up>Сертифицированные тренеры с опытом от 5 лет — и да, они тоже тренируются с вами.</p></div>
   <div class="coaches" id="coaches"></div>
-</div></section>
+</section>
 
-<section id="price" style="padding-top:0"><div class="w">
-  <h2 class="st rv">Абоне<em>менты</em></h2>
-  <div class="tg" id="tg"><button class="on" data-m="1">Месяц</button><button data-m="0">Год <span>−20%</span></button></div>
+<!-- АБОНЕМЕНТЫ -->
+<section class="price" id="price">
+  <div class="pr-h"><div><p class="kick">Абонементы</p><h2 class="h2" data-split>Без <em>переплат</em></h2></div>
+    <div class="tg" id="tg"><i id="tgp"></i><button class="on" data-m="1">Месяц</button><button data-m="0">Год <span>−20%</span></button></div></div>
   <div class="plans" id="plans"></div>
-</div></section>
+</section>
 
-<div class="cta" id="cta"><img src="img/p1.webp" alt="" loading="lazy"><div class="w">
-  <div><h2>Первая — бесплатно</h2><p style="margin-top:18px;font-size:18px" id="ctx">Выберите тренировку в расписании или оставьте номер — подберём время.</p></div>
-  <div><form id="f" novalidate><input placeholder="Имя*" required id="nm"><input placeholder="Телефон*" type="tel" required><select id="cls"><option>Любая тренировка</option></select><button class="btn d" type="submit"><span>Записаться →</span></button></form>
-  <div class="ok" id="ok"><h3>Ты в деле!</h3><p id="okt">Ждём на тренировке. Возьми воду и полотенце — остальное есть у нас.</p></div></div>
-</div></div>
+<!-- ЗАЯВКА -->
+<section class="cta" id="cta">
+  <div class="cta-bg"><img src="img/p1.webp" alt="" loading="lazy"></div>
+  <div class="cta-in">
+    <div class="cta-l"><h2 class="cta-h" data-split>Первая — <span>бесплатно</span></h2><p id="ctx" data-up>Выберите тренировку в расписании или оставьте номер — подберём время.</p></div>
+    <div class="cta-r">
+      <form id="f" novalidate>
+        <label class="fl"><input id="nm" required placeholder=" "><span>Имя*</span></label>
+        <label class="fl"><input type="tel" required placeholder=" "><span>Телефон*</span></label>
+        <div class="pick" id="pick">Тренировка: <b id="cls">любая</b></div>
+        <button class="btn d" type="submit" data-mag><span>Записаться</span><i>→</i></button>
+      </form>
+      <div class="ok" id="ok" hidden><h3>Ты в деле!</h3><p id="okt">Ждём на тренировке. Возьми воду и полотенце — остальное есть у нас.</p></div>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="w"><span>© 2026 PULSE · Белград, Врачар</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
-<script>
-const $=id=>document.getElementById(id);
-addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>40),{passive:true});
-const D=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-const C=[['Никола','Функционал','Бокс'],['Ирина','Йога','Пилатес'],['Марко','Бокс','Функционал'],['Даша','Пилатес','Йога']];
-const T=['07:30','09:00','12:00','18:00','19:30','21:00'];
-let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-const SL=D.map((d,i)=>T.filter(()=>rnd()>.3).map(t=>{const c=C[Math.floor(rnd()*4)];const ty=c[1+Math.floor(rnd()*2)];const cap=10,b=Math.floor(rnd()*11);return {t,ty,c:c[0],b,cap,dur:ty==='Йога'?'75 мин':'55 мин'}}));
-let day=0,flt='all';
-$('days').innerHTML=D.map((d,i)=>`<button class="${i?'':'on'}" data-d="${i}">${d}</button>`).join('');
-function render(){const L=SL[day];$('slots').innerHTML=L.map((s,i)=>`<div class="sl${flt!=='all'&&s.ty!==flt?' hide':''}"><span class="t">${s.t}</span><div><div class="nm">${s.ty}</div><div class="tr">${s.dur} · тренер ${s.c}</div></div><div class="pl">Мест: <b>${s.cap-s.b}</b> из ${s.cap}<div class="bar"><i style="width:${s.b/s.cap*100}%"></i></div></div><span class="tr">Зал ${i%2+1}</span><button data-i="${i}" ${s.b>=s.cap?'disabled':''}>${s.b>=s.cap?'Мест нет':'Записаться'}</button></div>`).join('');
- $('empty').style.display=$('slots').querySelector('.sl:not(.hide)')?'none':'block'}
-$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;$('days').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
-$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;$('fl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()};
-$('slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=SL[day][+b.dataset.i];const txt=`${s.ty}, ${D[day]} ${s.t}, тренер ${s.c}`;
- const o=new Option(txt,txt,true,true);$('cls').add(o);$('ctx').textContent='Вы выбрали: '+txt+'. Оставьте контакты — и место ваше.';location.hash='cta';setTimeout(()=>$('nm').focus(),400)};
-render();
-$('coaches').innerHTML=C.map(([n,a,b],i)=>`<div class="co rv"><div class="ph" data-t="${a}"><img src="img/${['p3','p2','p9','p11'][i]}.webp" alt="Тренер ${n}" loading="lazy"></div><h3>${n}</h3><p>${a} · ${b}</p></div>`).join('');
-const PL=[['Старт',8,['8 тренировок в месяц','Любые направления','Заморозка 7 дней']],['Безлимит','∞',['Без ограничений','Персональный план','Заморозка 14 дней','Гостевой визит ×2'],1],['Утро',12,['Тренировки до 12:00','Любые направления','Заморозка 7 дней']]];
-const PR={1:[6900,9900,5900],0:[66200,95000,56600]};
-function plans(m){$('plans').innerHTML=PL.map(([n,c,l,h],i)=>`<div class="pl2${h?' hot':''}"><h3>${n}</h3><div class="p">${PR[m][i].toLocaleString('ru-RU')} <small>RSD / ${m==1?'мес':'год'}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' d'}" href="#cta"><span>Купить</span></a></div>`).join('')}
-plans(1);$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));plans(b.dataset.m)};
-$('f').onsubmit=e=>{e.preventDefault();let ok=true;e.target.querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.style.boxShadow=b?'inset 0 0 0 2px #000':'';if(b)ok=false});if(ok){e.target.style.display='none';$('ok').style.display='block';if($('cls').value!=='Любая тренировка')$('okt').textContent='Записали: '+$('cls').value+'. Приходи за 10 минут до начала.'}};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script>
+
+<footer class="ft">
+  <a class="ft-big" href="#top" id="ftb" aria-label="Наверх">PULSE</a>
+  <div class="ft-r"><span>© 2026 PULSE · Белград, Врачар</span><span>Пн–Вс 7:00–22:00</span><span>Демо-проект студии noise. Компания вымышленная.</span></div>
+</footer>
+
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/kit.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
