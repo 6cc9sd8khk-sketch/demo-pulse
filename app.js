@@ -41,7 +41,7 @@ $('#coaches').innerHTML=C.map(([n,a,b,img])=>`<article class="co" data-cur="${a}
 /* ---------- абонементы ---------- */
 const PL=[['Старт',['8 тренировок в месяц','Любые направления','Заморозка 7 дней']],['Безлимит',['Без ограничений','Персональный план','Заморозка 14 дней','Гостевой визит ×2'],1],['Утро',['Тренировки до 12:00','Любые направления','Заморозка 7 дней']]];
 const PR={1:[6900,9900,5900],0:[66200,95000,56600]};let prev=PR[1].slice();
-function plans(m,anim){$('#plans').innerHTML=PL.map(([n,l,h],i)=>`<article class="pln${h?' hot':''}"><h3>${n}</h3><div class="p"><span class="pv">${fmt(PR[m][i])}</span></div><small>RSD / ${m==1?'месяц':'год'}</small><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' d'}" href="#cta" data-mag><span>Купить</span><i>→</i></a></article>`).join('');
+function plans(m,anim){$('#plans').innerHTML=PL.map(([n,l,h],i)=>`<article class="pln${h?' hot':''}"><h3>${n}</h3><div class="p"><span class="pv">${fmt(PR[m][i])}</span></div><small>₽ / ${m==1?'месяц':'год'}</small><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' d'}" href="#cta" data-mag><span>Купить</span><i>→</i></a></article>`).join('');
   if(anim&&!reduce){$$('.pv').forEach((el,i)=>{const o={v:prev[i]};gsap.to(o,{v:PR[m][i],duration:.9,ease:'power3.out',onUpdate:()=>el.textContent=fmt(o.v)})});
     gsap.from('.pln',{y:30,duration:.6,stagger:.06,ease:'back.out(2)'})}
   prev=PR[m].slice()}
