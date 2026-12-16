@@ -201,3 +201,7 @@ em{font-style:normal;color:var(--red)}
   .sl .sp{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.kick::before,.bpm-mini i{animation:none}}
+
+/* perf */
+.hero-big{will-change:transform}
+@media (hover:none),(max-width:900px){.ecg path,.zn-ecg path,.pl-ecg path{filter:none}}

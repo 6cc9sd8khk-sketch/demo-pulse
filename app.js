@@ -60,6 +60,8 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();let ok=true;
 const ep=$('#ecgp');ep.setAttribute('d',ecgPath(1600,200,400));
 const ze=$('#zecg');ze.setAttribute('d',ecgPath(1600,120,9000/90));
 gsap.set('#hbig',{xPercent:-50,yPercent:-50});
+/* бесконечные анимации работают только пока видны */
+function vis(el,tw){new IntersectionObserver(e=>e[0].isIntersecting?tw.play():tw.pause()).observe(el);return tw}
 
 if(reduce){$('#pl').remove();return}
 
@@ -90,7 +92,7 @@ function intro(){
    .to('.hero-ph',{clipPath:'inset(0 0 0% 0)',duration:1.3,ease:'expo.inOut'},.1)
    .to(['.hd','.hu'],{opacity:1,y:0,duration:1,stagger:.08,ease:'expo.out'},.3);
   heart();
-  gsap.to(ep,{strokeDashoffset:-EL,duration:2.6,ease:'none',repeat:-1});
+  vis(ep.ownerSVGElement,gsap.to(ep,{strokeDashoffset:-EL,duration:2.6,ease:'none',repeat:-1}));
 }
 /* сердцебиение: большие буквы и фото пульсируют в такт */
 function heart(){const p=60/bpmNow;
@@ -117,7 +119,7 @@ const hz=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:znp,start:
   onLeave:()=>{bpmNow=72;bpmH.textContent=72},onLeaveBack:()=>{bpmNow=72;bpmH.textContent=72}}});
 $$('.zc').forEach(c=>gsap.from(c,{y:80,rotate:4,opacity:.3,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left right',end:'left 55%',scrub:true}}));
 const ZL=ze.getTotalLength();gsap.set(ze,{strokeDasharray:`${ZL*.4} ${ZL}`});
-gsap.fromTo(ze,{strokeDashoffset:ZL*.4},{strokeDashoffset:-ZL,duration:3,ease:'none',repeat:-1});
+vis(ze.ownerSVGElement,gsap.fromTo(ze,{strokeDashoffset:ZL*.4},{strokeDashoffset:-ZL,duration:3,ease:'none',repeat:-1}));
 
 /* расписание */
 gsap.from('.sl:not(.hide)',{x:-60,opacity:0,duration:.9,stagger:.06,ease:'expo.out',scrollTrigger:{trigger:'#slots',start:'top 85%'}});
