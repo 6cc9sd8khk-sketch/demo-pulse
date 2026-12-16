@@ -75,7 +75,7 @@ function reveals(){
     ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:1.4,ease:'power3.out',onUpdate:()=>el.textContent=o.v.toFixed(dec).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')})})});
   $$('[data-line]').forEach(el=>gsap.fromTo(el,{scaleX:0},{scaleX:1,transformOrigin:'left',duration:.9,ease:'expo.inOut',scrollTrigger:{trigger:el,start:'top 94%'}}));
   $$('[data-marquee]').forEach(m=>{const t=m.querySelector('.mq-t');if(!t)return;const dir=m.dataset.marquee==='rev'?1:-1;
-    const tw=gsap.fromTo(t,{xPercent:dir<0?0:-50},{xPercent:dir<0?-50:0,duration:+(m.dataset.speed||32),ease:'none',repeat:-1});
+    const tw=gsap.fromTo(t,{xPercent:dir<0?0:-50},{xPercent:dir<0?-50:0,duration:+(m.dataset.speed||32),ease:'none',repeat:-1}); new IntersectionObserver(e=>e[0].isIntersecting?tw.resume():tw.pause()).observe(m);
     let calm;ScrollTrigger.create({trigger:m,start:'top bottom',end:'bottom top',onUpdate:s=>{const v=s.getVelocity();
       tw.timeScale(gsap.utils.clamp(-6,6,v/220||1));gsap.set(t,{skewX:gsap.utils.clamp(-7,7,-v/300)});
       calm&&calm.kill();calm=gsap.delayedCall(.15,()=>{gsap.to(tw,{timeScale:s.direction>0?1:-1,duration:1});gsap.to(t,{skewX:0,duration:.6})})}})});
