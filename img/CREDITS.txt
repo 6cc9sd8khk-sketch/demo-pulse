@@ -1,12 +1,7 @@
-Фото: CC0 / public domain (StockSnap, WordPress Photo Directory, Wikimedia Commons через Openverse). Атрибуция не требуется.
+Фото — PULSE (демо-проект студии noise, компания вымышленная). Все фото CC0, StockSnap.
 
-p0.webp  Girl Woman — Scott Webb (stocksnap, cc0) https://stocksnap.io/photo/girl-woman-ZFIQC5CZRP
-p8.webp  Girl Woman — Alexandre Vanier (stocksnap, cc0) https://stocksnap.io/photo/girl-woman-EHS7NJY7KT
-p3.webp  Man Workout — Bruce Mars (stocksnap, cc0) https://stocksnap.io/photo/man-workout-KZROPA98J8
-p1.webp  Gym Interior — Humphrey Muleba (stocksnap, cc0) https://stocksnap.io/photo/gym-interior-LNCLN1NE6K
-p9.webp  Bodybuilder Muscles — Leeroy (stocksnap, cc0) https://stocksnap.io/photo/bodybuilder-muscles-O8HQW8Q465
-p2.webp  Woman Workout — Bruce Mars (stocksnap, cc0) https://stocksnap.io/photo/woman-workout-MO8FFFHRSS
-p11.webp  Girl Gym — Khusen Rustamov (stocksnap, cc0) https://stocksnap.io/photo/girl-gym-00RNNUWGLM
-p28.webp  People Girl — Matheus Ferrero (stocksnap, cc0) https://stocksnap.io/photo/people-girl-F5K7EFVE4Y
-p33.webp  Woman Yoga — Bruce Mars (stocksnap, cc0) https://stocksnap.io/photo/woman-yoga-NK0FIGBQJM
-p34.webp  Girl Woman — Christopher Campbell (stocksnap, cc0) https://stocksnap.io/photo/girl-woman-SA20YXQRC4
+c-nikita.webp — кадр из «Man Workout», Bruce Mars, https://stocksnap.io/photo/man-workout-KZROPA98J8
+c-irina.webp — кадр из «Woman Workout», Bruce Mars, https://stocksnap.io/photo/woman-workout-MO8FFFHRSS
+c-alena.webp — кадр из «People Girl», Matheus Ferrero, https://stocksnap.io/photo/people-girl-F5K7EFVE4Y
+hall.webp — кадр из «Woman Yoga», Bruce Mars, https://stocksnap.io/photo/woman-yoga-NK0FIGBQJM
+Экран с пульсом, сердце и шкала зон нарисованы в коде.

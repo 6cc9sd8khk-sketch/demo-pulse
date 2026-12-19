@@ -3,111 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PULSE — студия групповых тренировок в Москве</title>
-<meta name="description" content="Функционал, бокс, йога и пилатес в мини-группах до 10 человек. Расписание онлайн, первая тренировка бесплатно. Москва, Хамовники.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230A0A0A%22/%3E%3Cpath d=%22M2 17h7l3-8 4 15 3-9 2 2h9%22 fill=%22none%22 stroke=%22%23FF2E2E%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
+<title>PULSE — групповые тренировки по пульсу в Хамовниках</title>
+<meta name="description" content="Функционал, бокс, йога и пилатес в мини-группах до 10 человек. Пульс каждого на экране — тренер видит, кому добавить, а кому выдохнуть. Первая тренировка бесплатно.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23101316%22/%3E%3Cpath d=%22M16 25 6 15a5 5 0 0 1 10-6 5 5 0 0 1 10 6z%22 fill=%22%23f2373f%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="js/kit.css?v=3">
-<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500..900&family=Sofia+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
-
-<div class="pl" id="pl" aria-hidden="true">
-  <svg class="pl-ecg" viewBox="0 0 1000 200" preserveAspectRatio="none"><path id="plp" d="M0 100 H380 L400 100 L415 60 L430 100 L445 100 L460 20 L480 180 L498 100 L520 100 L540 80 L560 100 H1000"/></svg>
-  <p class="pl-t"><b id="pln">0</b> BPM</p>
-</div>
-<div class="k-bar"></div><div class="k-grain"></div>
+<a class="skip" href="#main">К содержанию</a>
 
 <header class="hd" id="hd">
-  <a class="logo" href="#top"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M0 11h9l3-8 5 16 4-11 2 3h17"/></svg>PULSE</a>
-  <nav><a href="#zones">Направления</a><a href="#sch">Расписание</a><a href="#coach">Тренеры</a><a href="#price">Абонементы</a></nav>
-  <span class="bpm-mini" aria-hidden="true"><i></i><b id="bpmh">72</b> bpm</span>
-  <a class="hd-b" href="#cta" data-mag>Пробная</a>
+  <a class="logo" href="#top" aria-label="PULSE, наверх">PULSE</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#zones">Направления</a><a href="#sch">Расписание</a><a href="#coach">Тренеры</a><a href="#price">Абонементы</a>
+  </nav>
+  <a class="hd-b" href="#cta">Первая бесплатно</a>
 </header>
 
-<main id="top">
-<!-- ГЕРОЙ -->
-<section class="hero" id="hero">
-  <div class="hero-big" id="hbig" aria-hidden="true">PULSE</div>
-  <div class="hero-ph"><img src="img/p0.webp" alt="Тренировка в студии PULSE"></div>
-  <svg class="ecg" id="ecg" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path id="ecgp"/></svg>
-  <div class="hero-in">
-    <h1 class="hero-h" id="hh">Тренируйся <span>с пульсом</span></h1>
-    <div class="hero-row hu">
-      <p>Мини-группы до 10 человек — тренер видит каждого. Первая тренировка бесплатно.</p>
-      <a class="btn" href="#sch" data-mag><span>Выбрать тренировку</span><i>→</i></a>
+<main id="main">
+<!-- Экран зала: скролл проигрывает тренировку -->
+<section class="cls" id="top" aria-labelledby="h1">
+  <div class="cls-pin">
+    <div class="cls-t">
+      <div class="hero-c" id="heroC">
+        <h1 id="h1">Нас девять.<br>Ждём десятого.</h1>
+        <p class="lead">Мини-группы до 10 человек в&nbsp;Хамовниках. Пульс каждого — на&nbsp;экране в&nbsp;зале, и&nbsp;тренер видит, кому добавить, а&nbsp;кому выдохнуть. Первая тренировка бесплатно.</p>
+        <div class="cta"><a class="btn" href="#cta">Занять место</a><a class="btn btn-l" href="#sch">Расписание</a></div>
+        <p class="hint" id="hint">Листайте вниз — покажем всю тренировку за&nbsp;50&nbsp;минут</p>
+      </div>
+      <div class="ph" id="ph" aria-hidden="true"><p class="ph-m" id="phM"></p><h2 id="phH"></h2><p id="phP"></p><a class="btn" href="#cta" id="phB" tabindex="-1">Хочу так же — первая бесплатно</a></div>
+    </div>
+    <div class="scr" id="scr" aria-hidden="true">
+      <div class="scr-top"><span id="scrC"><i>Функционал</i><i>19:30</i><i>тренер Никита</i></span><b id="scrT">00:00</b></div>
+      <div class="scr-bar" id="scrBar"></div>
+      <div class="tiles" id="tiles"></div>
+      <p class="scr-msg" id="scrMsg"></p>
+      <div class="scr-end" id="scrEnd" hidden></div>
+    </div>
+    <ol class="vh" id="clsList"></ol>
+  </div>
+</section>
+
+<!-- Направления: выбираешь пульс -->
+<section class="zn" id="zones" aria-labelledby="znH">
+  <div class="wrap">
+    <div class="sh"><h2 id="znH">Какой пульс вам сегодня нужен?</h2><p>Четыре направления — четыре разные нагрузки. Двигайте сердце по&nbsp;шкале: на&nbsp;90 ударах — йога, на&nbsp;170 — бокс.</p></div>
+    <div class="zn-box">
+      <div class="zn-l">
+        <div class="zn-heart" id="znHeart" aria-hidden="true"><svg viewBox="0 0 32 30"><path d="M16 29 3.2 16.2A8 8 0 0 1 16 5.3a8 8 0 0 1 12.8 10.9z"/></svg></div>
+        <p class="zn-v"><b id="znV">150</b> уд/мин</p>
+        <p class="zn-z" id="znZ">зона выносливости</p>
+      </div>
+      <div class="zn-r">
+        <div class="zn-scale">
+          <label class="vh" for="znR">Пульс, ударов в минуту</label>
+          <input type="range" id="znR" min="70" max="190" step="1" value="150">
+          <div class="zn-mk" id="znMk" aria-hidden="true"></div>
+          <div class="zn-ax" aria-hidden="true"><span>70</span><span>100</span><span>130</span><span>160</span><span>190</span></div>
+        </div>
+        <article class="zn-card" id="znCard" aria-live="polite"></article>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="strip" aria-hidden="true"><div data-marquee data-speed="22"><div class="mq-t"><span>Функционал <i>✱</i> Бокс <i>✱</i> Йога <i>✱</i> Пилатес <i>✱</i> Стретчинг <i>✱</i>&nbsp;</span><span>Функционал <i>✱</i> Бокс <i>✱</i> Йога <i>✱</i> Пилатес <i>✱</i> Стретчинг <i>✱</i>&nbsp;</span></div></div></div>
-
-<!-- ЗОНЫ ПУЛЬСА -->
-<section class="zones" id="zones">
-  <div class="zn-pin" id="znp">
-    <div class="zn-h">
-      <div><p class="kick">Направления · зоны пульса</p><h2 class="h2">Выбери <em>интенсивность</em></h2></div>
-      <div class="zn-bpm"><b id="bpm">90</b><span>BPM<br><small id="zname">зона восстановления</small></span></div>
-    </div>
-    <svg class="zn-ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path id="zecg"/></svg>
-    <div class="zn-tr" id="ztr">
-      <article class="zc"><figure><img src="img/p33.webp" alt="Йога" loading="lazy"></figure><div class="zc-i"><span class="zc-b">~90 bpm</span><h3>Йога</h3><p>Мобильность, дыхание и баланс. 75 минут, после которых спина говорит спасибо.</p><div class="lv"><i class="on"></i><i></i><i></i></div></div></article>
-      <article class="zc"><figure><img src="img/p34.webp" alt="Пилатес" loading="lazy"></figure><div class="zc-i"><span class="zc-b">~110 bpm</span><h3>Пилатес</h3><p>Глубокие мышцы и здоровая спина. Медленно, но завтра вы почувствуете каждую мышцу.</p><div class="lv"><i class="on"></i><i class="on"></i><i></i></div></div></article>
-      <article class="zc"><figure><img src="img/p8.webp" alt="Функционал" loading="lazy"></figure><div class="zc-i"><span class="zc-b">~150 bpm</span><h3>Функционал</h3><p>Сила и выносливость за 50 минут. Интервалы, гири, канаты и собственный вес.</p><div class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></div></div></article>
-      <article class="zc"><figure><img src="img/p28.webp" alt="Бокс" loading="lazy"></figure><div class="zc-i"><span class="zc-b">~175 bpm</span><h3>Бокс</h3><p>Техника, лапы, кардио и снятие стресса. Перчатки дадим — свои не нужны.</p><div class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></div></div></article>
-    </div>
+<!-- Расписание -->
+<section class="sch" id="sch" aria-labelledby="schH">
+  <div class="wrap">
+    <div class="sh"><h2 id="schH">Расписание</h2><p>В каждой группе десять мест. Нажмите «Записаться» — место закрепится за&nbsp;вами на&nbsp;24&nbsp;часа.</p></div>
+    <div class="days" id="days" role="tablist" aria-label="День недели"></div>
+    <div class="fl" id="fl" role="group" aria-label="Направление"></div>
+    <ul class="slots" id="slots" aria-live="polite"></ul>
   </div>
 </section>
 
-<!-- РАСПИСАНИЕ -->
-<section class="sch" id="sch">
-  <div class="sch-h"><p class="kick">Неделя</p><h2 class="h2" data-split>Распи<em>сание</em></h2><p class="sd" data-up>Нажмите «Записаться» — место закрепится за вами на 24 часа.</p></div>
-  <div class="sch-c">
-    <div class="days" id="days" role="tablist"></div>
-    <div class="flt" id="flt"><button class="on" data-f="all">Все</button><button data-f="Функционал">Функционал</button><button data-f="Бокс">Бокс</button><button data-f="Йога">Йога</button><button data-f="Пилатес">Пилатес</button></div>
+<!-- Тренеры -->
+<section class="coach" id="coach" aria-labelledby="coH">
+  <div class="wrap">
+    <div class="sh"><h2 id="coH">Тренеры смотрят на&nbsp;экран, а&nbsp;не&nbsp;в&nbsp;телефон</h2><p>У каждого больше пяти лет практики. В группе десять человек — значит, на&nbsp;каждого есть время.</p></div>
+    <div class="co-g" id="coG"></div>
   </div>
-  <div class="slots" id="slots"></div><p class="empty" id="empty" hidden>В этот день нет тренировок такого типа</p>
 </section>
 
-<!-- ТРЕНЕРЫ -->
-<section class="coach" id="coach">
-  <div class="co-h"><p class="kick">Команда</p><h2 class="h2" data-split>Тре<em>неры</em></h2><p class="sd" data-up>Сертифицированные тренеры с опытом от 5 лет — и да, они тоже тренируются с вами.</p></div>
-  <div class="coaches" id="coaches"></div>
+<!-- Абонементы -->
+<section class="price" id="price" aria-labelledby="prH">
+  <div class="wrap">
+    <div class="sh"><h2 id="prH">Абонементы</h2><p>Первая тренировка бесплатно, без абонемента. Потом — если понравится.</p></div>
+    <div class="pt" role="radiogroup" aria-label="Срок абонемента">
+      <button type="button" role="radio" aria-checked="true" data-m="1">Месяц</button>
+      <button type="button" role="radio" aria-checked="false" data-m="0">Год <small>−20 %</small></button>
+    </div>
+    <div class="plans" id="plans"></div>
+  </div>
 </section>
 
-<!-- АБОНЕМЕНТЫ -->
-<section class="price" id="price">
-  <div class="pr-h"><div><p class="kick">Абонементы</p><h2 class="h2" data-split>Без <em>переплат</em></h2></div>
-    <div class="tg" id="tg"><i id="tgp"></i><button class="on" data-m="1">Месяц</button><button data-m="0">Год <span>−20%</span></button></div></div>
-  <div class="plans" id="plans"></div>
-</section>
-
-<!-- ЗАЯВКА -->
-<section class="cta" id="cta">
-  <div class="cta-bg"><img src="img/p1.webp" alt="" loading="lazy"></div>
-  <div class="cta-in">
-    <div class="cta-l"><h2 class="cta-h" data-split>Первая — <span>бесплатно</span></h2><p id="ctx" data-up>Выберите тренировку в расписании или оставьте номер — подберём время.</p></div>
-    <div class="cta-r">
-      <form id="f" novalidate>
-        <label class="fl"><input id="nm" required placeholder=" "><span>Имя*</span></label>
-        <label class="fl"><input type="tel" required placeholder=" "><span>Телефон*</span></label>
-        <div class="pick" id="pick">Тренировка: <b id="cls">любая</b></div>
-        <button class="btn d" type="submit" data-mag><span>Записаться</span><i>→</i></button>
-      </form>
-      <div class="ok" id="ok" hidden><h3>Ты в деле!</h3><p id="okt">Ждём на тренировке. Возьми воду и полотенце — остальное есть у нас.</p></div>
+<!-- Запись -->
+<section class="fin" id="cta" aria-labelledby="ctaH">
+  <div class="wrap fin-g">
+    <div class="fin-t">
+      <h2 id="ctaH">Десятое место — ваше</h2>
+      <p>Первая тренировка бесплатно. Выберите время в&nbsp;расписании или оставьте номер — подберём группу под ваш уровень. Датчик пульса выдадим на&nbsp;ресепшене.</p>
+      <img src="img/hall.webp" width="1400" height="700" alt="Зал PULSE: занятие йогой у больших окон" loading="lazy" decoding="async">
+    </div>
+    <form class="fm" id="fm" novalidate>
+      <div class="fld"><label for="fn">Имя</label><input id="fn" name="n" autocomplete="given-name" required></div>
+      <div class="fld"><label for="fp">Телефон</label><input id="fp" name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></div>
+      <div class="fld"><label for="fs">Тренировка</label><select id="fs" name="s"><option value="">Любая — подберём время</option></select></div>
+      <p class="fm-pl" id="fmPl" hidden></p>
+      <p class="err" id="fe" role="alert"></p>
+      <button class="btn" type="submit">Записаться бесплатно</button>
+      <p class="fm-n">Перезвоним в течение часа с 9:00 до 21:00. Без продаж по телефону.</p>
+    </form>
+    <div class="ok" id="ok" hidden tabindex="-1">
+      <div class="tile me" id="okTile"></div>
+      <h3>Вы в деле</h3>
+      <p id="okT"></p>
+      <button class="btn btn-l" type="button" id="okR">Записать ещё кого-то</button>
     </div>
   </div>
 </section>
 </main>
 
 <footer class="ft">
-  <a class="ft-big" href="#top" id="ftb" aria-label="Наверх">PULSE</a>
-  <div class="ft-r"><span>© 2026 PULSE · Москва, Хамовники</span><span>Пн–Вс 7:00–22:00</span><span>Демо-проект студии noise. Компания вымышленная.</span></div>
+  <div class="wrap">
+    <p class="ft-big">PULSE</p>
+    <div class="ft-g">
+      <p><b>Адрес</b>Москва, Хамовники,<br>ул. Ефремова, 00</p>
+      <p><b>Часы</b>Каждый день<br>7:00–22:00</p>
+      <p><b>Связь</b><a href="tel:+74950000000">+7 495 000-00-00</a><br>hello@pulse.example</p>
+    </div>
+    <p class="ft-s">© 2026 PULSE. Демо-проект студии noise. Компания вымышленная. Фото: StockSnap, CC0.</p>
+  </div>
 </footer>
 
-<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script>
-<script src="js/kit.js?v=4"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
